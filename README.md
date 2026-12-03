@@ -14,7 +14,16 @@ Everything runs offline; sounds are synthesized live (no sample downloads).
 - **Audio → Notes**: convert an MP3/WAV/M4A/OGG melody into editable note symbols (pitch detection + tempo detection)
 - Save songs on the device; export **WAV** (audio) and **MIDI** (open in MuseScore, FL Studio, etc.)
 
-## Build
+## Web version
+The `docs/` folder is the same app for browsers: it installs like an app (PWA) and works offline.
+On a computer you can also play the piano with the keyboard (`A W S E D F T G Y H U J K O L P ;`,
+`Z`/`X` change octave, `Space` plays/stops) and drag an MP3 onto the page to convert it to notes.
+
+- **Publish on GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch `web`, folder `/docs` → Save.
+- **Run locally:** `cd docs && python3 -m http.server 8000`, then open http://localhost:8000
+- **Rebuild after editing `assets/index.html`:** `./build-web.sh` (copies the app into `docs/` and adds the PWA files from `web/`).
+
+## Build (Android)
 ```
 sudo apt install android-sdk-platform-23 aapt apksigner zipalign dalvik-exchange default-jdk
 ./build.sh            # -> MelodyMaker.apk (signed with a generated debug key)
