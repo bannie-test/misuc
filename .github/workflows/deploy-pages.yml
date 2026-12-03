@@ -1,0 +1,71 @@
+# Builds the web version of Melody Maker and publishes it to GitHub Pages.
+# Runs on every push to the `web` branch, or manually from the Actions tab.
+# One-time setup: Settings > Pages > Source: "GitHub Actions".
+name: Deploy web app to GitHub Pages
+
+on:
+  push:
+    branches: [web]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a running deployment finish; queue the newest one after it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Build web app
+        run: ./build-web.sh _site
+
+      - name: Check the build
+        run: |
+          for f in index.html sw.js manifest.webmanifest icon-192.png icon-512.png; do
+            test -s "_site/$f" || { echo "::error::Missing _site/$f"; exit 1; }
+          done
+          python3 -m json.tool _site/manifest.webmanifest > /dev/null
+          node --check _site/sw.js
+          # Syntax-check every inline <script> in the page
+          python3 - <<'PY'
+          import re, subprocess, sys, tempfile
+          html = open('_site/index.html', encoding='utf-8').read()
+          scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
+          assert scripts, 'no inline scripts found'
+          for i, js in enumerate(scripts):
+              with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False) as f:
+                  f.write(js)
+              r = subprocess.run(['node', '--check', f.name], capture_output=True, text=True)
+              if r.returncode:
+                  print(f'::error::Script {i} in index.html has a syntax error\n{r.stderr}')
+                  sys.exit(1)
+          print(f'{len(scripts)} inline scripts OK')
+          PY
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

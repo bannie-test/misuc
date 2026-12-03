@@ -15,13 +15,15 @@ Everything runs offline; sounds are synthesized live (no sample downloads).
 - Save songs on the device; export **WAV** (audio) and **MIDI** (open in MuseScore, FL Studio, etc.)
 
 ## Web version
-The `docs/` folder is the same app for browsers: it installs like an app (PWA) and works offline.
+The same app runs in the browser: it installs like an app (PWA) and works offline.
 On a computer you can also play the piano with the keyboard (`A W S E D F T G Y H U J K O L P ;`,
 `Z`/`X` change octave, `Space` plays/stops) and drag an MP3 onto the page to convert it to notes.
 
-- **Publish on GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → Branch `web`, folder `/docs` → Save.
-- **Run locally:** `cd docs && python3 -m http.server 8000`, then open http://localhost:8000
-- **Rebuild after editing `assets/index.html`:** `./build-web.sh` (copies the app into `docs/` and adds the PWA files from `web/`).
+- **Live site:** https://bannie-test.github.io/misuc/
+- **Deployment:** `.github/workflows/deploy-pages.yml` builds and publishes the site on every push to the
+  `web` branch (or run it by hand from the Actions tab). One-time setup: Settings → Pages → Source: *GitHub Actions*.
+- **Run locally:** `./build-web.sh && cd _site && python3 -m http.server 8000`, then open http://localhost:8000
+- `build-web.sh` copies `assets/index.html` (shared with the Android app) and adds the PWA files from `web/`.
 
 ## Build (Android)
 ```
