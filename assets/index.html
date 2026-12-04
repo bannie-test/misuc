@@ -98,6 +98,36 @@ header{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
   .modal{align-items:center}
 }
 @media (hover:none){ .desk{display:none} }
+/* ---- Piano screen ---- */
+#pianoScreen{position:fixed;inset:0;z-index:45;background:#0b0c11;display:none;flex-direction:column;user-select:none;-webkit-user-select:none}
+#pianoScreen.open{display:flex}
+.ps-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px calc(6px);padding-top:calc(8px + env(safe-area-inset-top));background:var(--panel);border-bottom:1px solid var(--line)}
+.ps-bar .ps-title{font-weight:700;font-size:16px;margin-right:4px}
+.ps-bar .grp{display:flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:12px;color:var(--muted)}
+.ps-bar .grp input[type=range]{width:110px}
+.ps-bar .grp b{color:var(--text);font-family:var(--mono);font-weight:500;min-width:44px;display:inline-block}
+#psPedal.on{background:var(--warn);border-color:var(--warn);color:#1a1300}
+#psNow{margin-left:auto;font-family:var(--mono);font-size:20px;min-width:110px;text-align:right;color:var(--text)}
+#psNow small{font-size:13px;color:var(--warn);margin-left:6px}
+.ps-map{position:relative;height:26px;margin:8px 12px 6px;border-radius:6px;overflow:hidden;background:#20232e;cursor:pointer;touch-action:none;display:flex}
+.ps-map i{flex:1;border-right:1px solid #0b0c11;background:#d9dbe3}
+.ps-map i.c{background:#b9c4e6}
+.ps-map .win{position:absolute;top:0;bottom:0;border:2px solid var(--accent);background:#5b9dff40;border-radius:5px;pointer-events:none}
+.ps-hint{font-size:12px;color:var(--muted);padding:0 14px 6px}
+.ps-bed{flex:1;position:relative;margin:0 8px calc(8px + env(safe-area-inset-bottom));border-radius:10px;background:linear-gradient(#2a1a12,#1a100b);padding:14px 6px 8px;box-shadow:inset 0 2px 8px #000c;min-height:140px}
+.ps-bed:before{content:"";position:absolute;left:6px;right:6px;top:8px;height:6px;background:#7a1f2b;border-radius:2px;box-shadow:0 1px 0 #0006}
+#psKeys{position:absolute;left:6px;right:6px;top:14px;bottom:8px;touch-action:none}
+#psKeys .pw,#psKeys .pb{position:absolute;top:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transition:transform var(--d,40ms) cubic-bezier(.3,.7,.4,1),box-shadow var(--d,40ms),background var(--d,40ms);transform-origin:top center}
+#psKeys .pw{height:100%;background:linear-gradient(180deg,#e9eaee 0%,#fbfbfd 12%,#f4f5f8 100%);border:1px solid #9a9ca6;border-top:0;border-radius:0 0 7px 7px;box-shadow:inset 0 -9px 0 #d5d7de,0 2px 3px #0008;padding-bottom:16px;color:#55586a;font-size:11px;z-index:1}
+#psKeys .pb{height:62%;background:linear-gradient(180deg,#15161b 0%,#30323c 80%,#3d404c 92%,#17181d 100%);border:1px solid #000;border-top:0;border-radius:0 0 5px 5px;box-shadow:inset 0 -7px 0 #4a4d5a,0 3px 4px #000c;z-index:2;padding-bottom:12px;color:#9aa1b8;font-size:10px}
+#psKeys .pw.down{transform:perspective(600px) rotateX(-4deg) translateY(2px);background:linear-gradient(180deg,#d8dae2 0%,#e9ebf2 30%,#e3e5ec 100%);box-shadow:inset 0 -3px 0 #c9cbd3,0 0 0 #0000}
+#psKeys .pb.down{transform:perspective(600px) rotateX(-5deg) translateY(2px);background:linear-gradient(180deg,#0e0f13 0%,#24262e 90%,#101116 100%);box-shadow:inset 0 -2px 0 #3a3d48,0 1px 1px #000c}
+#psKeys .pw.down.hit{box-shadow:inset 0 -3px 0 #c9cbd3,inset 0 0 0 100vmax #5b9dff22}
+#psKeys .pb.down.hit{box-shadow:inset 0 -2px 0 #3a3d48,inset 0 0 0 100vmax #5b9dff33}
+#psKeys kbd{font-family:var(--mono);font-size:10px;color:#8b8fa3;border:1px solid #c5c8d2;border-radius:4px;padding:0 4px;margin-bottom:4px;background:#fff}
+#psKeys .pb kbd{background:#2a2c35;border-color:#4a4d5a;color:#aab}
+@media (hover:none){ #psKeys kbd{display:none} }
+@media (max-width:520px){ #psNow{display:none} .ps-bar .grp input[type=range]{width:90px} }
 .wide{grid-column:1/-1;background:linear-gradient(90deg,#2b3a63,#3a2b63);font-weight:600}
 .hint{color:var(--muted);font-size:13px;margin:0 0 10px}
 .filepick{display:block;border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;margin-bottom:8px}
@@ -112,6 +142,7 @@ header{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
 <header>
   <div class="brand"><span>♪</span> Melody Maker</div>
   <input id="title" type="text" value="My Song" aria-label="Song title">
+  <button id="pianoBtn" title="Play the piano">🎹 Piano</button>
 </header>
 
 <div class="transport">
@@ -263,6 +294,22 @@ header{display:flex;align-items:center;gap:10px;padding:12px 16px 6px}
     <button id="confirmYes" class="primary" style="flex:1">OK</button>
   </div>
 </div></div>
+
+<div id="pianoScreen" aria-label="Piano">
+  <div class="ps-bar">
+    <button id="psBack" class="icon" title="Back to composer">←</button>
+    <span class="ps-title">🎹 Piano</span>
+    <button id="psOctDn" class="icon" title="Lower keys">◀</button>
+    <button id="psOctUp" class="icon" title="Higher keys">▶</button>
+    <button id="psPedal" title="Sustain pedal">Sustain</button>
+    <div class="grp" title="How long the key travels before the hammer hits the string"><label for="psDelay">Key delay</label><input id="psDelay" type="range" min="0" max="150" step="5" value="40"><b id="psDelayVal">40 ms</b></div>
+    <button id="psLabels" class="on" title="Show note names">Names</button>
+    <span id="psNow">–</span>
+  </div>
+  <div class="ps-map" id="psMap"><div class="win"></div></div>
+  <div class="ps-hint" id="psHint">Tap near the front edge of a key to play louder. Slide a finger across the keys for a glissando.</div>
+  <div class="ps-bed"><div id="psKeys"></div></div>
+</div>
 
 <div id="toast"></div>
 <div id="dropHint">Drop an audio file to convert it to notes</div>
@@ -768,10 +815,11 @@ function saveBytes(name, mime, bytes){
   }
 }
 window.onNativeSaved = ok => toast(ok ? 'File saved ✓' : 'Save cancelled');
-window.onAppPause = () => stopPlayback();
+window.onAppPause = () => { stopPlayback(); if (PS.open) psAllOff(); };
 window.onAppBack = () => {
   const open = document.querySelector('.modal.open');
   if (open){ open.classList.remove('open'); stopA2NPreview(); return true; }
+  if (PS.open){ closePiano(); return true; }
   if (play){ stopPlayback(); return true; }
   return false;
 };
@@ -962,7 +1010,7 @@ function toggleChord(force){
 function setupDesktop(){
   const PIANO_KEYS = 'awsedftgyhujkolp;', DRUM_KEYS = 'asdfghjk', drumNames = Object.keys(DRUMS);
   document.addEventListener('keydown', e => {
-    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (PS.open || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
     if (typing || document.querySelector('.modal.open')) return;
     const k = e.key.toLowerCase(), tr = activeTrack(); if (!tr) return;
@@ -1242,6 +1290,167 @@ async function convertAudio(){
   finally { go.disabled = false; }
 }
 
+/* ================= Piano screen: layout ================= */
+const PS = { open: false, start: 0, n: 14, delay: 40, sustain: false, labels: true, voices: new Map(), ptr: new Map(), kbd: new Map() };
+const isBlackKey = m => [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12);
+const PS_WHITES = []; for (let m = 21; m <= 108; m++) if (!isBlackKey(m)) PS_WHITES.push(m);   // A0..C8 = 52 white keys
+const PS_KEYS = 'awsedftgyhujkolp;';
+function psNoteName(m){ return NOTE_NAMES[m % 12] + (Math.floor(m / 12) - 1); }
+function psKbdBase(){ for (let i = PS.start; i < PS.start + PS.n; i++) if (PS_WHITES[i] % 12 === 0) return PS_WHITES[i]; return PS_WHITES[PS.start]; }
+function psLayout(keepCenter){
+  const box = $('#psKeys'), w = box.clientWidth || window.innerWidth;
+  const center = PS.start + PS.n / 2;
+  PS.n = Math.max(7, Math.min(52, Math.floor(w / (w < 700 ? 42 : 46))));
+  if (keepCenter) PS.start = Math.round(center - PS.n / 2);
+  PS.start = Math.max(0, Math.min(52 - PS.n, PS.start));
+  psRender();
+}
+function psRender(){
+  const box = $('#psKeys'); box.innerHTML = '';
+  const ww = 100 / PS.n, base = psKbdBase();
+  for (let i = 0; i < PS.n; i++){
+    const m = PS_WHITES[PS.start + i], k = document.createElement('div');
+    k.className = 'pw'; k.dataset.m = m; k.style.left = (i * ww) + '%'; k.style.width = ww + '%';
+    const ki = m - base; if (ki >= 0 && ki < PS_KEYS.length){ const kb = document.createElement('kbd'); kb.textContent = PS_KEYS[ki].toUpperCase(); k.append(kb); }
+    if (PS.labels || m % 12 === 0) k.append(psNoteName(m));
+    box.append(k);
+    const b = m + 1;
+    if (i < PS.n - 1 && isBlackKey(b) && b <= 108){
+      const bk = document.createElement('div'); bk.className = 'pb'; bk.dataset.m = b;
+      bk.style.left = ((i + 1) * ww - ww * 0.31) + '%'; bk.style.width = (ww * 0.62) + '%';
+      const bi = b - base; if (bi >= 0 && bi < PS_KEYS.length){ const kb = document.createElement('kbd'); kb.textContent = PS_KEYS[bi].toUpperCase(); bk.append(kb); }
+      box.append(bk);
+    }
+  }
+  for (const [m] of PS.voices){ const el = box.querySelector(`[data-m="${m}"]`); if (el && PS.voices.get(m).down) el.classList.add('down', 'hit'); }
+  const map = $('#psMap'), win = map.querySelector('.win');
+  if (map.children.length < 53){ map.querySelectorAll('i').forEach(x => x.remove()); PS_WHITES.forEach(m => { const i = document.createElement('i'); if (m % 12 === 0) i.className = 'c'; map.insertBefore(i, win); }); }
+  win.style.left = (PS.start / 52 * 100) + '%'; win.style.width = (PS.n / 52 * 100) + '%';
+  $('#psHint').style.display = (window.innerWidth < 560 && window.innerHeight > window.innerWidth) ? '' : 'none';
+  $('#psHint').textContent = 'Turn your phone sideways for more keys. Tap near the front edge of a key to play louder.';
+}
+
+/* ================= Piano screen: sound + touch ================= */
+function psDyn(v){ return v < .3 ? 'pp' : v < .45 ? 'p' : v < .6 ? 'mp' : v < .75 ? 'mf' : v < .9 ? 'f' : 'ff'; }
+function psKeyEl(m){ return document.querySelector(`#psKeys [data-m="${m}"]`); }
+function psHeld(m){ for (const v of PS.ptr.values()) if (v === m) return true; for (const v of PS.kbd.values()) if (v === m) return true; return false; }
+function psThump(ctx, out, t, vel){   // the soft knock of the hammer hitting the string
+  const n = noiseSrc(ctx, t, 0.08), lp = lowpass(ctx, 260, 0.8), g = ctx.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.1 * vel, t + 0.002); g.gain.setTargetAtTime(0, t + 0.002, 0.012);
+  n.connect(lp).connect(g).connect(out);
+}
+function psNoteOn(m, vel){
+  if (m < 21 || m > 108) return;
+  const ctx = getCtx();
+  psDamp(m, 0.03);                                            // re-striking a key that is still sounding
+  const travel = PS.delay / 1000 * (1.45 - 0.9 * vel);        // a soft touch moves the key slower: later hammer
+  const lat = ctx.outputLatency || ctx.baseLatency || 0;      // the device already adds this much delay
+  const when = ctx.currentTime + Math.max(0.005, travel - lat);
+  const g = ctx.createGain(); g.connect(liveBus.preview);
+  playNote(ctx, g, 'piano', m, when, 15, 0.3 + 0.8 * vel);
+  psThump(ctx, g, when, vel);
+  const voice = { g, when, down: true }; PS.voices.set(m, voice);
+  const el = psKeyEl(m);
+  if (el){ el.style.setProperty('--d', Math.round(travel * 1000) + 'ms'); el.classList.remove('hit'); el.classList.add('down'); }
+  setTimeout(() => {
+    if (PS.voices.get(m) !== voice) return;
+    const e2 = psKeyEl(m); if (e2 && voice.down) e2.classList.add('hit');
+    $('#psNow').innerHTML = psNoteName(m) + '<small>' + psDyn(vel) + '</small>';
+  }, travel * 1000);
+}
+function psNoteOff(m){
+  if (m == null || m < 0 || psHeld(m)) return;
+  const v = PS.voices.get(m); if (!v) return;
+  v.down = false;
+  const el = psKeyEl(m); if (el){ el.style.setProperty('--d', '70ms'); el.classList.remove('down', 'hit'); }
+  if (!PS.sustain) psDamp(m, 0.09);
+}
+function psDamp(m, tc){                                       // the damper falls back on the string
+  const v = PS.voices.get(m); if (!v || !actx) return;
+  PS.voices.delete(m);
+  const t = Math.max(actx.currentTime, v.when + 0.07);
+  v.g.gain.setTargetAtTime(0, t, tc);
+  setTimeout(() => { try { v.g.disconnect(); } catch(e){} }, (t - actx.currentTime + tc * 10) * 1000 + 100);
+}
+function psSetPedal(on){
+  PS.sustain = on; $('#psPedal').classList.toggle('on', on);
+  if (!on) for (const [m, v] of [...PS.voices]) if (!v.down) psDamp(m, 0.12);
+}
+function psAllOff(){
+  PS.ptr.clear(); PS.kbd.clear();
+  for (const [m] of [...PS.voices]) psDamp(m, 0.05);
+  document.querySelectorAll('#psKeys .down').forEach(k => k.classList.remove('down', 'hit'));
+}
+function psShift(d){ PS.start = Math.max(0, Math.min(52 - PS.n, PS.start + d)); psRender(); }
+function psSaveSettings(){ store('mm.piano', { delay: PS.delay, labels: PS.labels }); }
+function openPiano(){
+  stopPlayback(); getCtx();
+  PS.open = true; $('#pianoScreen').classList.add('open'); $('#keypad').style.display = 'none'; document.body.style.overflow = 'hidden';
+  if (!PS.placed){ PS.placed = true; PS.start = PS_WHITES.indexOf(48); psLayout(false); if (PS.n < 12){ PS.start = PS_WHITES.indexOf(60); psRender(); } }
+  else psLayout(true);
+}
+function closePiano(){
+  psAllOff(); psSetPedal(false);
+  PS.open = false; $('#pianoScreen').classList.remove('open'); $('#keypad').style.display = ''; document.body.style.overflow = '';
+}
+function setupPianoScreen(){
+  const saved = fetchStore('mm.piano', {});
+  if (saved.delay != null) PS.delay = saved.delay; if (saved.labels != null) PS.labels = saved.labels;
+  $('#psDelay').value = PS.delay; $('#psDelayVal').textContent = PS.delay + ' ms'; $('#psLabels').classList.toggle('on', PS.labels);
+  $('#pianoBtn').addEventListener('click', openPiano);
+  $('#psBack').addEventListener('click', closePiano);
+  $('#psOctDn').addEventListener('click', () => psShift(-7));
+  $('#psOctUp').addEventListener('click', () => psShift(7));
+  $('#psPedal').addEventListener('click', () => psSetPedal(!PS.sustain));
+  $('#psLabels').addEventListener('click', () => { PS.labels = !PS.labels; $('#psLabels').classList.toggle('on', PS.labels); psRender(); psSaveSettings(); });
+  $('#psDelay').addEventListener('input', e => { PS.delay = +e.target.value; $('#psDelayVal').textContent = PS.delay + ' ms'; psSaveSettings(); });
+  // touch / mouse: several fingers at once, slide across keys for a glissando
+  const keys = $('#psKeys');
+  const keyAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest ? el.closest('#psKeys [data-m]') : null; };
+  const velAt = (el, y) => { const r = el.getBoundingClientRect(); return Math.max(0.2, Math.min(1, 0.25 + 0.8 * (y - r.top) / r.height)); };
+  keys.addEventListener('pointerdown', e => {
+    e.preventDefault(); const el = keyAt(e.clientX, e.clientY); if (!el) return;
+    const m = +el.dataset.m; PS.ptr.set(e.pointerId, m); psNoteOn(m, velAt(el, e.clientY));
+    try { keys.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  keys.addEventListener('pointermove', e => {
+    if (!PS.ptr.has(e.pointerId)) return;
+    const el = keyAt(e.clientX, e.clientY), m = el ? +el.dataset.m : -1, old = PS.ptr.get(e.pointerId);
+    if (m === old) return;
+    PS.ptr.set(e.pointerId, m); psNoteOff(old);
+    if (m >= 0) psNoteOn(m, velAt(el, e.clientY));
+  });
+  const up = e => { if (!PS.ptr.has(e.pointerId)) return; const m = PS.ptr.get(e.pointerId); PS.ptr.delete(e.pointerId); psNoteOff(m); };
+  keys.addEventListener('pointerup', up); keys.addEventListener('pointercancel', up);
+  keys.addEventListener('contextmenu', e => e.preventDefault());
+  // 88-key map: tap or drag to move the visible keys
+  const map = $('#psMap');
+  const jump = e => { const r = map.getBoundingClientRect(); const i = Math.floor((e.clientX - r.left) / r.width * 52); PS.start = Math.max(0, Math.min(52 - PS.n, Math.round(i - PS.n / 2))); psRender(); };
+  map.addEventListener('pointerdown', e => { e.preventDefault(); map.setPointerCapture(e.pointerId); jump(e); });
+  map.addEventListener('pointermove', e => { if (e.buttons) jump(e); });
+  // computer keyboard: A W S E D F T G Y H U J K O L P ; = C..E, Z/X move, hold Space = sustain pedal
+  document.addEventListener('keydown', e => {
+    if (!PS.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Escape'){ closePiano(); return; }
+    const k = e.key.toLowerCase();
+    if (k === ' '){ e.preventDefault(); if (!e.repeat) psSetPedal(true); return; }
+    if (e.repeat) return;
+    if (k === 'z'){ psShift(-7); return; }
+    if (k === 'x'){ psShift(7); return; }
+    const i = PS_KEYS.indexOf(k); if (i < 0 || PS.kbd.has(k)) return;
+    e.preventDefault();
+    const m = psKbdBase() + i; PS.kbd.set(k, m); psNoteOn(m, e.shiftKey ? 1 : 0.7);
+  });
+  document.addEventListener('keyup', e => {
+    if (!PS.open) return;
+    const k = e.key.toLowerCase();
+    if (k === ' '){ psSetPedal(false); return; }
+    if (PS.kbd.has(k)){ const m = PS.kbd.get(k); PS.kbd.delete(k); psNoteOff(m); }
+  });
+  window.addEventListener('blur', () => { if (PS.open) psAllOff(); });
+  window.addEventListener('resize', () => { if (PS.open) psLayout(true); });
+}
+
 /* ---- wiring ---- */
 function init(){
   setupKeypad();
@@ -1278,6 +1487,7 @@ function init(){
   document.addEventListener('pointerdown', () => { if (actx && actx.state === 'suspended') actx.resume(); }, { passive: true });
   window.addEventListener('resize', () => { scheduleRoll(); updateKeypad(); });
   setupDesktop();
+  setupPianoScreen();
   const cur = fetchStore('mm.current', null);
   loadSong(cur && cur.tracks && cur.tracks.length ? cur : EXAMPLES[0]);
 }

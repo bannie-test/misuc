@@ -10,6 +10,10 @@ Everything runs offline; sounds are synthesized live (no sample downloads).
   String Ensemble, Choir, Trumpet, Clarinet, Flute, Marimba, Music Box, Synth Lead, Synth Pad, Drum Kit
 - Note input: `C4 D# Bb3`, solfège `Do Re Mi Fa Sol La Si`, durations `/w /h /q /e /s /8t /q.`,
   chords `C4+E4+G4` or `Cmaj3 Am Gdom7`, rests `R`, ties `~`, repeats `[ ... ]x4`, drums `K S H O C T L P`
+- **🎹 Piano screen**: a full-screen piano (88 keys, scroll with the key map) with realistic key action: the key travels
+  down and the hammer strikes after an adjustable delay (default 40 ms; softer touches are slower and quieter, tap near the
+  front edge of a key to play louder). Holding a key lets the note ring, releasing it damps the string; Sustain pedal
+  (hold `Space` on a computer), multi-finger chords and glissando. Computer keys `A W S E D … ;` play from the first C shown.
 - Piano roll preview with playhead; tempo, beats per bar, transpose, reverb, loop, mute/solo, volume/pan
 - **Audio → Notes**: convert an MP3/WAV/M4A/OGG melody into editable note symbols (pitch detection + tempo detection)
 - Save songs on the device; export **WAV** (audio) and **MIDI** (open in MuseScore, FL Studio, etc.)
